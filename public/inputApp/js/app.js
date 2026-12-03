@@ -801,7 +801,7 @@ function allRecordsApp() {
             
             this.filteredRecordsList = filtered.map(record => ({
                 ...record,
-                formattedDate: new Date(record.timestamp).toLocaleDateString()
+                formattedDate: new Date(record.sampleDate || record.timestamp).toLocaleDateString()
             }));
         },
         
@@ -1028,7 +1028,8 @@ function allRecordsApp() {
                         landrace_id: record.landrace,
                         trial_number: trialIdx + 1,
                         record_date: new Date(record.timestamp).toISOString(),
-                        agro_params: agroParams
+                        agro_params: agroParams,
+                        sample_id: record.sampleId || computeSampleId(record)
                     });
                 }
             }
@@ -1117,7 +1118,8 @@ function allRecordsApp() {
                     landrace_id: record.landrace,
                     trial_number: trialIdx + 1,
                     record_date: new Date(record.timestamp).toISOString(),
-                    agro_params: agroParams
+                    agro_params: agroParams,
+                    sample_id: record.sampleId || computeSampleId(record)
                 });
             }
             

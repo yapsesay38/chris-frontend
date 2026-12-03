@@ -1,4 +1,4 @@
-const CACHE_NAME = 'input-app-v6.0.1';
+const CACHE_NAME = 'input-app-v6.0.2';
 const INPUT_APP_ASSETS = [
   'index.html',
   'form.html',

@@ -340,6 +340,7 @@
                             <th>Table</th>
                             <th>Block No. / Treatment No.</th>
                             <th>Landrace Name / Sample ID</th>
+                            <th>Sample Date</th>
                             <th>Trials</th>
                             <th>Edit</th>
                         </tr>
@@ -355,6 +356,7 @@
                                 <td x-text="record.tableName || record.tableId"></td>
                                 <td x-text="record.treatmentNo"></td>
                                 <td><strong x-text="record.landrace"></strong></td>
+                                <td x-text="record.sampleDate || new Date(record.timestamp).toISOString().slice(0, 10)"></td>
                                 <td x-text="record.trialCount || 5"></td>
                                 <td class="action-btns">
                                     <button class="btn-icon edit" @click="editForm(idx)" title="Edit Record Form">
