@@ -1027,7 +1027,7 @@ function allRecordsApp() {
                         block_treatment_no: record.treatmentNo,
                         landrace_id: record.landrace,
                         trial_number: trialIdx + 1,
-                        record_date: new Date(record.timestamp).toISOString(),
+                        record_date: new Date(record.sampleDate || record.timestamp).toISOString(),
                         agro_params: agroParams,
                         sample_id: record.sampleId || computeSampleId(record)
                     });
@@ -1117,7 +1117,7 @@ function allRecordsApp() {
                     block_treatment_no: record.treatmentNo,
                     landrace_id: record.landrace,
                     trial_number: trialIdx + 1,
-                    record_date: new Date(record.timestamp).toISOString(),
+                    record_date: new Date(record.sampleDate || record.timestamp).toISOString(),
                     agro_params: agroParams,
                     sample_id: record.sampleId || computeSampleId(record)
                 });
