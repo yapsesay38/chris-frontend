@@ -196,12 +196,14 @@ function riceDataApp() {
             this.showMunDropdown = false;
             this.barangay = '';
             this.barangaySearch = '';
+            this.saveDraft();
         },
 
         selectBarangay(bgy) {
             this.barangay = bgy;
             this.barangaySearch = bgy;
             this.showBarangayDropdown = false;
+            this.saveDraft();
         },
 
         clearLocation() {

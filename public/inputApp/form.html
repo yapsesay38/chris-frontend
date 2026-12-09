@@ -227,12 +227,14 @@
                          <label for="treatment-no">Block No. / Treatment No.</label>
                          <input type="text" id="treatment-no" name="treatment-no" required
                                 x-model="treatmentNo"
+                                @input="saveDraft()"
                                 placeholder="e.g. B1-T1">
                      </div>
                      <div class="input-group">
                          <label for="landrace">Landrace Name / Sample ID</label>
                          <input type="text" id="landrace" name="landrace" required
                                 x-model="landrace"
+                                @input="saveDraft()"
                                 placeholder="e.g. Traditional Rice A">
                      </div>
                  </div>
