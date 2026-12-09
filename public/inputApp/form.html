@@ -198,9 +198,7 @@
                       + New Sample
                   </button>
                   <span style="color: var(--text-muted); font-size: 12px;">
-                      Sample: <span x-text="currentSampleLabel"
-                                    :title="currentSampleLabel"
-                                    :xtext="currentSampleLabel.length > 30 ? currentSampleLabel.slice(0, 30) + '...' : currentSampleLabel"
+                      Sample: <span x-text="currentSampleLabel.length > 70 ? currentSampleLabel.slice(0, 70) + '...' : currentSampleLabel"
                                     :title="currentSampleLabel">
                               </span>
                   </span>
