@@ -125,13 +125,6 @@ function riceDataApp() {
         },
 
         get currentSampleLabel() {
-            const p = (this.currentProvince || '').trim();
-            const m = (this.municipality || '').trim();
-            const b = (this.barangay || '').trim();
-            const t = (this.treatmentNo || '').trim();
-            const l = (this.landrace || '').trim();
-            if (!t || !l) return '(pending)';
-            const loc = [m, b].filter(Boolean).join(', ');
             return this.currentSampleId || '(pending)';
         },
 
