@@ -797,7 +797,7 @@ function allRecordsApp() {
             
             this.filteredRecordsList = filtered.map(record => ({
                 ...record,
-                formattedDate: new Date(record.sampleDate || record.timestamp).toLocaleDateString()
+                formattedDate: new Date(record.sampleDate || record.timestamp).toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: 'numeric' })
             }));
         },
         
