@@ -492,6 +492,7 @@ function riceDataApp() {
                         longitude: this.longitude || existing.longitude,
                         treatmentNo: this.treatmentNo,
                         landrace: this.landrace,
+                        sampleDate: this.currentSampleDate,
                         trialCount: mergedTrials.length,
                         trials: mergedTrials,
                         timestamp: now
