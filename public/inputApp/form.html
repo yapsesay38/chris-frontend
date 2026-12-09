@@ -220,6 +220,17 @@
                          <input type="date" id="sample-date" name="sample-date" required
                                 x-model="currentSampleDate"
                                 @change="saveDraft()">
+                         <p x-show="priorSampleDate" x-cloak
+                            style="font-size: 0.75rem; color: var(--accent-primary); margin-top: 0.4rem;">
+                           Prior sample exists on
+                          <strong x-text="priorSampleDate"></strong>
+                          -
+                          <button type="button"
+                                  @click="currentSampleDate = priorSampleDate; saveDraft()"
+                                  style="background: none; border: none; padding: 0; color: var(--accent-primary); text-decoration: underline; cursor: pointer; font-family: inherit; font-size: inherit;">
+                              use this date
+                          </button>
+                         </p>
                      </div>
                      <div class="input-group">
                          <label for="treatment-no">Block No. / Treatment No.</label>

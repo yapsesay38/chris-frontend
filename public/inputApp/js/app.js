@@ -128,6 +128,21 @@ function riceDataApp() {
             return this.currentSampleId || '(pending)';
         },
 
+        get priorSampleDate() {
+            if (this.editMode) return null;
+            if (!this.municipality || !this.barangay || !this.treatmentNo || !this.landrace) return null;
+            const prior = this.records.find(r =>
+                r.province === this.currentProvince &&
+                r.municipality === this.municipality &&
+                r.barangay === this.barangay &&
+                r.treatmentNo === this.treatmentNo &&
+                r.landrace === this.landrace &&
+                r.sampleDate &&
+                r.sampleDate !== this.currentSampleDate
+            );
+            return prior ? prior.sampleDate : null;
+        },
+
         get hasNextStage() {
             const sorted = [...(window.STAGES || [])].sort((a, b) => a.order - b.order);
             const idx = sorted.findIndex(s => s.id === this.currentStage);
